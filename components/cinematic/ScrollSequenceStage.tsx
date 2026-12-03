@@ -417,7 +417,7 @@ export function ScrollSequenceStage({
 
           {/* Overlay positioned safely at bottom-left on desktop, cleanly below 16:9 stage on mobile */}
           <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 pb-5 pt-4 sm:px-6 lg:justify-end lg:px-8 lg:pb-8">
-            <div className="hero-glass-card max-w-3xl p-4 text-white sm:p-6">
+            <div className="hero-glass-card max-w-3xl p-4 text-white backdrop-blur-[2px] sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F4D99B] [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]">
                   <Play className="h-3 w-3 fill-current" />
