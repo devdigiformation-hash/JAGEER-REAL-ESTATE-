@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17211D"/>
+      <stop offset="100%" stop-color="#113222"/>
+    </linearGradient>
+    <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#C69A51" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg2)"/>
+  <rect width="1200" height="750" fill="url(#grid2)"/>
+  <rect x="70" y="65" width="1060" height="620" rx="18" fill="none" stroke="#C69A51" stroke-opacity="0.4" stroke-width="2"/>
+  <!-- Commercial Block -->
+  <rect x="210" y="150" width="470" height="390" fill="#123F34" stroke="#E0BE7D" stroke-width="3"/>
+  <rect x="210" y="150" width="470" height="80" fill="#C69A51" fill-opacity="0.18" stroke="#E0BE7D" stroke-width="1.5"/>
+  <text x="445" y="200" text-anchor="middle" fill="#E0BE7D" font-family="system-ui, sans-serif" font-size="20" font-weight="700" letter-spacing="2">BOULEVARD GLASS FRONTAGE</text>
+  <text x="445" y="365" text-anchor="middle" fill="#F7F5EF" font-family="Georgia, serif" font-size="34" font-weight="bold">10 MARLA COMMERCIAL</text>
+  <text x="445" y="410" text-anchor="middle" fill="#E0BE7D" font-family="system-ui, sans-serif" font-size="19" letter-spacing="2">MULTI-STORY MIXED-USE CONCEPT</text>
+  <rect x="740" y="150" width="320" height="250" rx="12" fill="#0B241D" stroke="#C69A51" stroke-opacity="0.5"/>
+  <text x="770" y="198" fill="#E0BE7D" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">COMMERCIAL PROFILE</text>
+  <text x="770" y="238" fill="#F7F5EF" font-family="system-ui, sans-serif" font-size="17">Area: 10 Marla Commercial</text>
+  <text x="770" y="274" fill="#F7F5EF" font-family="system-ui, sans-serif" font-size="17">Use: Retail + Corporate</text>
+  <text x="770" y="310" fill="#F7F5EF" font-family="system-ui, sans-serif" font-size="17">Parking: Shared Plaza Bay</text>
+  <text x="770" y="360" fill="#C69A51" font-family="system-ui, sans-serif" font-size="13">Jageer Real Estate · Illustrative</text>
+</svg>

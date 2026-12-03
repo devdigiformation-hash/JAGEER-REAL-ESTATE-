@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+*.tsbuildinfo
+
+# Env & secrets (keep .env.example only)
+.env
+.env.*
+!.env.example
+
+# Testing
+playwright-report/
+test-results/
+coverage/
+
+# Raw source archive duplicates (canonical copies live in public/media/jageer and public/brand)
+*.zip
+Jageer_Real_Estate_office_*.mp4
+Real_estate_commercial_*.mp4
+Real_estate_property_*.mp4
+WhatsApp Image *.jpeg
+
+# Flutter build artifacts
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/local.properties
+mobile/android/key.properties
+mobile/android/*.jks
+mobile/android/*.keystore
+
+# OS / IDE / Vercel local link
+.DS_Store
+Thumbs.db
+.vercel/

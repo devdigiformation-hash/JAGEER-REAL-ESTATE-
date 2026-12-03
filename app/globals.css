@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --jageer-forest: #113222;
+  --jageer-emerald: #123f34;
+  --jageer-deep: #0b2822;
+  --jageer-gold: #c69a51;
+  --jageer-bronze: #a6854c;
+  --jageer-gold-text: #85652d;
+  --jageer-ivory: #f7f5ef;
+  --jageer-ivory-alt: #efece3;
+  --jageer-charcoal: #17211d;
+  --header-height: 72px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--jageer-ivory);
+  color: var(--jageer-charcoal);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* Custom subtle scrollbars without interfering with native touch/wheel behavior */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--jageer-gold);
+  outline-offset: 2px;
+}

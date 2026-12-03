@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect width="1200" height="750" fill="#F7F5EF"/>
+  <rect x="55" y="55" width="1090" height="640" rx="16" fill="#FFFFFF" stroke="#113222" stroke-opacity="0.18" stroke-width="2"/>
+  <text x="95" y="118" fill="#113222" font-family="Georgia, serif" font-size="30" font-weight="bold">Architectural Floor Plan — 1 Kanal Illustrative Layout</text>
+  <text x="95" y="150" fill="#A6854C" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="2">GROUND + UPPER LEVEL ZONING · CONCEPT DIAGRAM</text>
+  <!-- Ground Floor Zones -->
+  <rect x="95" y="190" width="470" height="440" fill="#F7F5EF" stroke="#113222" stroke-width="2.5"/>
+  <rect x="115" y="210" width="205" height="165" fill="#E9ECE7" stroke="#113222" stroke-width="1.5"/>
+  <text x="217" y="298" text-anchor="middle" fill="#113222" font-family="system-ui, sans-serif" font-size="16" font-weight="700">DRAWING &amp; DINING</text>
+  <rect x="335" y="210" width="210" height="165" fill="#E9ECE7" stroke="#113222" stroke-width="1.5"/>
+  <text x="440" y="298" text-anchor="middle" fill="#113222" font-family="system-ui, sans-serif" font-size="16" font-weight="700">DOUBLE KITCHEN</text>
+  <rect x="115" y="395" width="275" height="215" fill="#E2EBE6" stroke="#113222" stroke-width="1.5"/>
+  <text x="252" y="508" text-anchor="middle" fill="#113222" font-family="system-ui, sans-serif" font-size="16" font-weight="700">FAMILY LOUNGE &amp; PATIO</text>
+  <rect x="405" y="395" width="140" height="215" fill="#F4ECDC" stroke="#A6854C" stroke-width="1.5"/>
+  <text x="475" y="508" text-anchor="middle" fill="#113222" font-family="system-ui, sans-serif" font-size="15" font-weight="700">CAR PORCH</text>
+  <!-- Upper Floor Zones -->
+  <rect x="625" y="190" width="470" height="440" fill="#F7F5EF" stroke="#113222" stroke-width="2.5"/>
+  <rect x="645" y="210" width="210" height="200" fill="#E2EBE6" stroke="#113222" stroke-width="1.5"/>
+  <text x="750" y="315" text-anchor="middle" fill="#113222" font-family="system-ui, sans-serif" font-size="16" font-weight="700">MASTER SUITE</text>
+  <rect x="870" y="210" width="205" height="200" fill="#E9ECE7" stroke="#113222" stroke-width="1.5"/>
+  <text x="972" y="315" text-anchor="middle" fill="#113222" font-family="system-ui, sans-serif" font-size="16" font-weight="700">BEDROOM 2 + BATH</text>
+  <rect x="645" y="425" width="430" height="185" fill="#F4ECDC" stroke="#A6854C" stroke-width="1.5"/>
+  <text x="860" y="522" text-anchor="middle" fill="#113222" font-family="system-ui, sans-serif" font-size="16" font-weight="700">GLASS TERRACE &amp; UPPER SITTING</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E2D24"/>
+      <stop offset="100%" stop-color="#174437"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#C69A51" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect x="80" y="70" width="1040" height="610" rx="18" fill="none" stroke="#C69A51" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Corner Lot Plot Boundary -->
+  <rect x="260" y="160" width="500" height="400" fill="#123F34" stroke="#E0BE7D" stroke-width="3"/>
+  <rect x="285" y="185" width="450" height="350" fill="none" stroke="#C69A51" stroke-dasharray="10 8" stroke-width="1.5"/>
+  <!-- Roads -->
+  <path d="M 160 160 L 160 620 M 260 610 L 820 610" stroke="#F7F5EF" stroke-opacity="0.35" stroke-width="26" stroke-linecap="round"/>
+  <text x="510" y="340" text-anchor="middle" fill="#F7F5EF" font-family="Georgia, serif" font-size="38" font-weight="bold">1 KANAL CORNER PLOT</text>
+  <text x="510" y="388" text-anchor="middle" fill="#E0BE7D" font-family="system-ui, sans-serif" font-size="22" letter-spacing="3">50 FT × 90 FT · ILLUSTRATIVE SITE DIAGRAM</text>
+  <text x="510" y="618" text-anchor="middle" fill="#0E2D24" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2">MAIN 60 FT AVENUE</text>
+  <text x="160" y="390" text-anchor="middle" transform="rotate(-90 160 390)" fill="#0E2D24" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2">40 FT SIDE STREET</text>
+  <!-- Legend card -->
+  <rect x="815" y="160" width="255" height="220" rx="12" fill="#0B241D" stroke="#C69A51" stroke-opacity="0.5"/>
+  <text x="840" y="205" fill="#E0BE7D" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">CONCEPT SPEC</text>
+  <text x="840" y="242" fill="#F7F5EF" font-family="system-ui, sans-serif" font-size="17">Area: 1 Kanal (20 Marla)</text>
+  <text x="840" y="276" fill="#F7F5EF" font-family="system-ui, sans-serif" font-size="17">Frontage: 50 ft Corner</text>
+  <text x="840" y="310" fill="#F7F5EF" font-family="system-ui, sans-serif" font-size="17">Utilities: Underground</text>
+  <text x="840" y="348" fill="#C69A51" font-family="system-ui, sans-serif" font-size="13">Jageer Real Estate · Illustrative</text>
+</svg>
