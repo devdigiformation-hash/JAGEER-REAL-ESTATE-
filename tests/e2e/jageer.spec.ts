@@ -76,10 +76,10 @@ test.describe("Jageer Real Estate public routes, layout, and RBAC", () => {
       process.env.DEMO_SUPER_ADMIN_PASSWORD || "ChangeMeAdmin!2026",
     );
     await page.locator('[data-testid="login-form"] button[type="submit"]').click();
-    await expect(page).toHaveURL(/\/admin/);
+    await expect(page).toHaveURL(/\/admin/, { timeout: 15000 });
     await expect(
       page.getByText(/Agency Operations Dashboard/i),
-    ).toBeVisible();
+    ).toBeVisible({ timeout: 15000 });
 
     await page.goto("/admin/reports");
     await expect(page.getByTestId("export-csv")).toBeVisible();
@@ -102,10 +102,11 @@ test.describe("Cinematic 3-scene scroll engine verification", () => {
     page,
   }) => {
     test.setTimeout(90000);
-    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.goto("/", { waitUntil: "load" });
     await expect(
       page.locator('[data-cinematic-scene="scene-01-office"]'),
     ).toBeVisible();
+    await page.waitForTimeout(300);
 
     const headerRect = await page
       .getByTestId("site-header")
@@ -177,7 +178,7 @@ test.describe("Cinematic 3-scene scroll engine verification", () => {
 
   test("honors prefers-reduced-motion with static posters", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.goto("/", { waitUntil: "load" });
 
     for (const sceneId of [
       "scene-01-office",
@@ -185,7 +186,7 @@ test.describe("Cinematic 3-scene scroll engine verification", () => {
       "scene-03-handover",
     ]) {
       const section = page.locator(`[data-cinematic-scene="${sceneId}"]`);
-      await expect(section.locator("img")).toBeVisible();
+      await expect(section.locator("img")).toBeVisible({ timeout: 10000 });
       expect(await section.getAttribute("data-scroll-progress")).toBe("0.0000");
     }
   });

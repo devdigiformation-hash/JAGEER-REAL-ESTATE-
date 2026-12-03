@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { getDb, isDatabaseConfigured } from "@/lib/db";
@@ -71,6 +72,8 @@ export async function PATCH(req: NextRequest) {
     entityId: "1",
     details: { officeAddress: updated.officeAddress, isConceptMode: updated.isConceptMode },
   });
+
+  revalidateTag("site-settings");
 
   return NextResponse.json({ settings: updated });
 }

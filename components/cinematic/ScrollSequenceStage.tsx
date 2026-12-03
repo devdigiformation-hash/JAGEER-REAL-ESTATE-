@@ -217,10 +217,31 @@ export function ScrollSequenceStage({
   };
 
   useEffect(() => {
-    if (isActiveInView && !reducedMotion) {
-      preloadWindowAround(displayFrame);
-      drawBestAvailableFrame(displayFrame);
+    if (!isActiveInView || reducedMotion) return;
+    // Load frame 1 immediately; defer sparse keyframes until browser idle or first scroll
+    requestFrame(1, 1);
+    drawBestAvailableFrame(displayFrame);
+
+    let idleHandle: number | null = null;
+    let timerHandle: ReturnType<typeof setTimeout> | null = null;
+    const warmKeyframes = () => {
+      for (const kf of [30, 60, 90, 120, 150, 180, 210, 240]) {
+        if (kf <= scene.frameCount) requestFrame(kf, 1);
+      }
+    };
+
+    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+      idleHandle = window.requestIdleCallback(warmKeyframes, { timeout: 2500 });
+    } else {
+      timerHandle = setTimeout(warmKeyframes, 1800);
     }
+
+    return () => {
+      if (idleHandle !== null && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (timerHandle !== null) clearTimeout(timerHandle);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isActiveInView, reducedMotion]);
 
@@ -378,10 +399,19 @@ export function ScrollSequenceStage({
         >
           {/* Desktop full-bleed stage; Mobile 16:9 framed stage so storefront logo & interior never crop */}
           <div className="relative w-full shrink-0 lg:absolute lg:inset-0 lg:h-full">
+            <img
+              src={scene.poster}
+              alt={scene.alt}
+              fetchPriority="high"
+              decoding="async"
+              className={`aspect-video w-full object-cover lg:aspect-auto lg:h-full lg:w-full ${
+                displayFrame > 2 ? "opacity-0" : "opacity-100"
+              } transition-opacity duration-200`}
+            />
             <canvas
               ref={canvasRef}
-              aria-label={scene.alt}
-              className="aspect-video w-full bg-[#081C16] lg:aspect-auto lg:h-full lg:w-full"
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full bg-transparent"
             />
             <div className="pointer-events-none hidden lg:block lg:absolute lg:inset-0 lg:bg-gradient-to-t lg:from-[#071812]/90 lg:via-[#071812]/20 lg:to-transparent" />
           </div>

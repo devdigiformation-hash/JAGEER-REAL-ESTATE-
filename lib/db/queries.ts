@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import {
   and,
   asc,
@@ -344,24 +345,32 @@ export async function getAgentBySlug(slug: string): Promise<{
   }
 }
 
-export async function getSiteSettings(): Promise<SiteSettingsRecord> {
-  const defaults: SiteSettingsRecord = {
-    id: 1,
-    agencyName: BRAND.name,
-    phone: BRAND.contact.phoneDisplay,
-    whatsappUrl: BRAND.contact.whatsappPrimaryBase,
-    whatsappFallbackUrl: BRAND.contact.whatsappFallbackBase,
-    email: BRAND.contact.email,
-    officeAddress: BRAND.contact.officeAddressDefault,
-    isConceptMode: true,
-    updatedAt: new Date(),
-  };
-  if (!isDatabaseConfigured()) return defaults;
-  try {
-    const db = getDb();
-    const [row] = await db.select().from(siteSettings).where(eq(siteSettings.id, 1)).limit(1);
-    return row ?? defaults;
-  } catch {
-    return defaults;
-  }
-}
+export const getSiteSettings = unstable_cache(
+  async (): Promise<SiteSettingsRecord> => {
+    const defaults: SiteSettingsRecord = {
+      id: 1,
+      agencyName: BRAND.name,
+      phone: BRAND.contact.phoneDisplay,
+      whatsappUrl: BRAND.contact.whatsappPrimaryBase,
+      whatsappFallbackUrl: BRAND.contact.whatsappFallbackBase,
+      email: BRAND.contact.email,
+      officeAddress: BRAND.contact.officeAddressDefault,
+      isConceptMode: true,
+      updatedAt: new Date("2026-12-01T00:00:00.000Z"),
+    };
+    if (!isDatabaseConfigured()) return defaults;
+    try {
+      const db = getDb();
+      const [row] = await db
+        .select()
+        .from(siteSettings)
+        .where(eq(siteSettings.id, 1))
+        .limit(1);
+      return row ?? defaults;
+    } catch {
+      return defaults;
+    }
+  },
+  ["site-settings"],
+  { revalidate: 60, tags: ["site-settings"] },
+);

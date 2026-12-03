@@ -19,7 +19,7 @@ import { PropertyCard } from "@/components/properties/PropertyCard";
 import { queryPublicProperties, getSiteSettings } from "@/lib/db/queries";
 import { BRAND, buildWhatsAppUrl } from "@/lib/constants/brand";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const BENTO_CATEGORIES = [
   {
