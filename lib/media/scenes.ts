@@ -5,7 +5,7 @@ export interface SceneDefinition {
   title: string;
   subtitle: string;
   description: string;
-  frameCount: number;
+  durationSeconds: number;
   fps: number;
   width: number;
   height: number;
@@ -23,12 +23,12 @@ export const CINEMATIC_SCENES: Record<SceneDefinition["id"], SceneDefinition> = 
     subtitle: "Buy · Sell · Rent · Plots · Homes · Commercial",
     description:
       "Step inside Jageer Real Estate — a concept advisory experience bringing transparent pricing, verified documentation checks, and guided tours across Lahore, Islamabad, Rawalpindi, Karachi, and Multan.",
-    frameCount: 240,
+    durationSeconds: 10,
     fps: 24,
-    width: 1280,
-    height: 720,
+    width: 1920,
+    height: 1080,
     poster: "/media/jageer/scene-01-office/poster.jpg",
-    video: "/media/jageer/scene-01-office/source.mp4",
+    video: "/media/jageer/scene-01-office/playback.mp4",
     alt: "Jageer Real Estate dark green and gold storefront transitioning smoothly into the marble reception and client consultation lounge",
   },
   "scene-02-viewing": {
@@ -39,12 +39,12 @@ export const CINEMATIC_SCENES: Record<SceneDefinition["id"], SceneDefinition> = 
     subtitle: "In-person viewings tailored to your shortlist",
     description:
       "From exterior elevation and driveway access to kitchens, daylight lounges, and garden views — explore every detail alongside an assigned property advisor before making an offer.",
-    frameCount: 240,
+    durationSeconds: 10,
     fps: 24,
-    width: 1280,
-    height: 720,
+    width: 1920,
+    height: 1080,
     poster: "/media/jageer/scene-02-viewing/poster.jpg",
-    video: "/media/jageer/scene-02-viewing/source.mp4",
+    video: "/media/jageer/scene-02-viewing/playback.mp4",
     alt: "Jageer Real Estate advisor in dark green suit guiding a male client through a two-story stone facade house, kitchen, and garden lounge",
   },
   "scene-03-handover": {
@@ -55,20 +55,12 @@ export const CINEMATIC_SCENES: Record<SceneDefinition["id"], SceneDefinition> = 
     subtitle: "Illustrative agency workflow from enquiry to handover",
     description:
       "Review files in our consultation lounge, track appointment notes and negotiation milestones clearly, and celebrate key handover with full transparency on every step.",
-    frameCount: 240,
+    durationSeconds: 10,
     fps: 24,
-    width: 1280,
-    height: 720,
+    width: 1920,
+    height: 1080,
     poster: "/media/jageer/scene-03-handover/poster.jpg",
-    video: "/media/jageer/scene-03-handover/source.mp4",
+    video: "/media/jageer/scene-03-handover/playback.mp4",
     alt: "Jageer Real Estate advisor and client reviewing documents at a marble conference table, completing key handover, and shaking hands in front of the branded wall logo",
   },
 };
-
-export function getSceneFrameUrl(
-  sceneId: SceneDefinition["id"],
-  frameIndex1Based: number,
-): string {
-  const padded = String(Math.max(1, frameIndex1Based)).padStart(3, "0");
-  return `/media/jageer/${sceneId}/frames/frame-${padded}.webp`;
-}

@@ -97,21 +97,12 @@ test.describe("Jageer Real Estate public routes, layout, and RBAC", () => {
   });
 });
 
-test.describe("Cinematic 3-scene scroll engine verification", () => {
-  test("scrubs all 3 scenes from 0% to 100%, reverses accurately, handles resize, and clears header", async ({
+test.describe("Cinematic 3-scene automatic video playback verification", () => {
+  test("auto-plays visible scenes without scroll, allows free scroll, pauses/resets on exit, restarts on re-entry, and holds final frame", async ({
     page,
   }) => {
     test.setTimeout(90000);
-    await page.goto("/", { waitUntil: "load" });
-    await expect(
-      page.locator('[data-cinematic-scene="scene-01-office"]'),
-    ).toBeVisible();
-    await page.waitForTimeout(300);
-
-    const headerRect = await page
-      .getByTestId("site-header")
-      .boundingBox();
-    expect(headerRect).not.toBeNull();
+    await page.goto("/", { waitUntil: "domcontentloaded" });
 
     const sceneIds = [
       "scene-01-office",
@@ -119,54 +110,149 @@ test.describe("Cinematic 3-scene scroll engine verification", () => {
       "scene-03-handover",
     ] as const;
 
-    for (const sceneId of sceneIds) {
-      const section = page.locator(`[data-cinematic-scene="${sceneId}"]`);
+    // 1. All 3 sections use native <video> (no canvas scrubbing) and allow free unpinned scrolling
+    const viewportHeight = page.viewportSize()?.height ?? 900;
+    for (const id of sceneIds) {
+      const section = page.locator(`[data-cinematic-scene="${id}"]`);
+      await expect(section).toBeVisible();
+      await expect(section.locator("canvas")).toHaveCount(0);
+      const video = section.locator("video");
+      await expect(video).toHaveCount(1);
       const box = await section.boundingBox();
       expect(box).not.toBeNull();
-
-      const metrics = await section.evaluate((el) => {
-        const rect = el.getBoundingClientRect();
-        const sticky = el.querySelector("div")!;
-        return {
-          absTop: window.scrollY + rect.top,
-          travel: el.scrollHeight - sticky.clientHeight,
-        };
-      });
-
-      const checkpoints = [0, 0.25, 0.5, 0.75, 1];
-      const frames: number[] = [];
-
-      for (const pct of checkpoints) {
-        const targetScrollY = Math.max(0, metrics.absTop - 72 + metrics.travel * pct);
-        await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), targetScrollY);
-        await page.waitForTimeout(320);
-
-        const attr = await section.evaluate((el) => ({
-          progress: Number(el.getAttribute("data-scroll-progress")),
-          frame: Number(el.getAttribute("data-frame-index")),
-          stickyTop: el.querySelector("div")!.getBoundingClientRect().top,
-        }));
-
-        expect(attr.stickyTop).toBeGreaterThanOrEqual((headerRect?.height ?? 72) - 2);
-        expect(attr.progress).toBeGreaterThanOrEqual(Math.max(0, pct - 0.14));
-        expect(attr.progress).toBeLessThanOrEqual(Math.min(1, pct + 0.14));
-        frames.push(attr.frame);
-      }
-
-      // Assert strictly monotonic frame progression 0% -> 100%
-      expect(frames[0]).toBeLessThan(frames[2]);
-      expect(frames[2]).toBeLessThan(frames[4]);
-      expect(frames[4]).toBeGreaterThanOrEqual(210);
-
-      // Reverse scroll verification (100% -> 25%)
-      const backScrollY = Math.max(0, metrics.absTop - 72 + metrics.travel * 0.25);
-      await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), backScrollY);
-      await page.waitForTimeout(320);
-      const backFrame = Number(await section.getAttribute("data-frame-index"));
-      expect(backFrame).toBeLessThan(frames[3]);
+      // No artificial forced 200vh+ pinned scroll traps
+      expect(box!.height).toBeLessThanOrEqual(viewportHeight * 1.15);
     }
 
-    // Verify orientation/resize stability keeps zero horizontal overflow
+    // 2. Advisory card & search selector remain strictly below Hero banner (zero video overlay)
+    const heroVideoBox = await page
+      .locator('[data-cinematic-scene="scene-01-office"]')
+      .boundingBox();
+    const advisoryBox = await page.locator("#hero-advisory").boundingBox();
+    expect(heroVideoBox).not.toBeNull();
+    expect(advisoryBox).not.toBeNull();
+    expect(advisoryBox!.y).toBeGreaterThanOrEqual(
+      heroVideoBox!.y + heroVideoBox!.height - 2,
+    );
+
+    // 3. Scene 1 auto-plays at normal speed cleanly while page remains stationary (no scrolling)
+    const heroVideo = page.locator('[data-cinematic-scene="scene-01-office"] video');
+    await expect
+      .poll(
+        async () =>
+          heroVideo.evaluate((v: HTMLVideoElement) => ({
+            paused: v.paused,
+            muted: v.muted,
+            playsInline: v.playsInline,
+            loop: v.loop,
+            playbackRate: v.playbackRate,
+            time: v.currentTime,
+            err: v.error !== null,
+          })),
+        { timeout: 15000 },
+      )
+      .toMatchObject({
+        paused: false,
+        muted: true,
+        playsInline: true,
+        loop: false,
+        playbackRate: 1,
+        err: false,
+      });
+
+    const t1 = await heroVideo.evaluate((v: HTMLVideoElement) => v.currentTime);
+    await page.waitForTimeout(900);
+    const t2 = await heroVideo.evaluate((v: HTMLVideoElement) => v.currentTime);
+    expect(t2).toBeGreaterThan(t1);
+
+    // Off-screen Scene 2 & Scene 3 must remain paused (deferred preload) on initial load
+    const scene2Video = page.locator('[data-cinematic-scene="scene-02-viewing"] video');
+    expect(await scene2Video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+
+    // 4. Scroll freely down to Scene 2 -> auto-plays automatically; Hero exits, pauses, and resets to 0
+    await scene2Video.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+
+    await expect
+      .poll(
+        async () => heroVideo.evaluate((v: HTMLVideoElement) => ({
+          paused: v.paused,
+          time: v.currentTime,
+        })),
+        { timeout: 8000 },
+      )
+      .toMatchObject({ paused: true });
+    expect(await heroVideo.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(0.25);
+
+    await expect
+      .poll(
+        async () => scene2Video.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0.1),
+        { timeout: 15000 },
+      )
+      .toBe(true);
+
+    // Scrolling slightly within Scene 2 must NOT reverse or scrub video progress backwards
+    const s2BeforeMinorScroll = await scene2Video.evaluate((v: HTMLVideoElement) => v.currentTime);
+    await page.evaluate(() => window.scrollBy(0, -40));
+    await page.waitForTimeout(500);
+    const s2AfterMinorScroll = await scene2Video.evaluate((v: HTMLVideoElement) => v.currentTime);
+    expect(s2AfterMinorScroll).toBeGreaterThanOrEqual(s2BeforeMinorScroll);
+
+    // 5. Scroll down to Scene 3 -> Scene 3 auto-plays and Scene 2 pauses & resets
+    const scene3Video = page.locator('[data-cinematic-scene="scene-03-handover"] video');
+    await scene3Video.scrollIntoViewIfNeeded();
+    await expect
+      .poll(
+        async () => scene3Video.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0.1),
+        { timeout: 15000 },
+      )
+      .toBe(true);
+    expect(await scene2Video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    expect(await scene2Video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(0.25);
+
+    // 6. Test holding final frame when video reaches the end (no auto-loop while visible)
+    await scene3Video.evaluate((v: HTMLVideoElement) => {
+      if (Number.isFinite(v.duration) && v.duration > 0.5) {
+        v.currentTime = Math.max(0, v.duration - 0.15);
+      }
+    });
+    await expect
+      .poll(
+        async () =>
+          scene3Video.evaluate((v: HTMLVideoElement) => ({
+            ended: v.ended,
+            paused: v.paused,
+          })),
+        { timeout: 8000 },
+      )
+      .toEqual({ ended: true, paused: true });
+
+    // Wait briefly in same section to confirm final frame stays held (does not restart/loop)
+    await page.waitForTimeout(450);
+    expect(await scene3Video.evaluate((v: HTMLVideoElement) => v.ended && v.paused)).toBe(true);
+
+    // 7. Scroll back up to Scene 2 -> restarts from beginning cleanly
+    await scene2Video.scrollIntoViewIfNeeded();
+    await expect
+      .poll(
+        async () =>
+          scene2Video.evaluate(
+            (v: HTMLVideoElement) => !v.paused && v.currentTime > 0.05 && v.currentTime < 3,
+          ),
+        { timeout: 12000 },
+      )
+      .toBe(true);
+
+    // 8. Verify quick navigation/jump to top & resize keeps zero horizontal overflow
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await expect
+      .poll(
+        async () =>
+          heroVideo.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime < 3),
+        { timeout: 12000 },
+      )
+      .toBe(true);
+
     const currentSize = page.viewportSize() || { width: 1440, height: 900 };
     await page.setViewportSize({ width: currentSize.height, height: currentSize.width });
     await page.waitForTimeout(150);
@@ -178,7 +264,7 @@ test.describe("Cinematic 3-scene scroll engine verification", () => {
 
   test("honors prefers-reduced-motion with static posters", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/", { waitUntil: "load" });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
 
     for (const sceneId of [
       "scene-01-office",
@@ -187,7 +273,8 @@ test.describe("Cinematic 3-scene scroll engine verification", () => {
     ]) {
       const section = page.locator(`[data-cinematic-scene="${sceneId}"]`);
       await expect(section.locator("img")).toBeVisible({ timeout: 10000 });
-      expect(await section.getAttribute("data-scroll-progress")).toBe("0.0000");
+      await expect(section.locator("video")).toHaveCount(0);
+      expect(await section.getAttribute("data-playback-state")).toBe("reduced-motion");
     }
   });
 });

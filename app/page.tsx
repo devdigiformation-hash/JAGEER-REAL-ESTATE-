@@ -15,7 +15,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { CINEMATIC_SCENES } from "@/lib/media/scenes";
-import { ScrollSequenceStage } from "@/components/cinematic/ScrollSequenceStage";
+import { CinematicVideoStage } from "@/components/cinematic/CinematicVideoStage";
 import { HeroSearchBar } from "@/components/properties/HeroSearchBar";
 import { PropertyCard } from "@/components/properties/PropertyCard";
 import { queryPublicProperties, getSiteSettings } from "@/lib/db/queries";
@@ -87,11 +87,11 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* CHAPTER 1 — OFFICE OVERVIEW HERO (CLEAN FULL VIDEO, ZERO OVERLAYS) */}
-      <ScrollSequenceStage
+      {/* CHAPTER 1 — OFFICE OVERVIEW HERO (AUTOMATIC PLAYBACK, ZERO OVERLAYS) */}
+      <CinematicVideoStage
         scene={heroScene}
         variant="hero"
-        priorityFrames
+        priority
       />
 
       {/* CHAPTER 1 ADVISORY CARD & SEARCH SELECTOR (BELOW FIRST HERO VIDEO) */}
@@ -241,7 +241,7 @@ export default async function HomePage() {
       </section>
 
       {/* CHAPTER 2 — GUIDED PROPERTY VIEWING */}
-      <ScrollSequenceStage
+      <CinematicVideoStage
         scene={CINEMATIC_SCENES["scene-02-viewing"]}
         variant="split-left"
         ctaLabel="Book Private Viewing"
@@ -293,7 +293,7 @@ export default async function HomePage() {
       </section>
 
       {/* CHAPTER 3 — DEAL & KEY HANDOVER */}
-      <ScrollSequenceStage
+      <CinematicVideoStage
         scene={CINEMATIC_SCENES["scene-03-handover"]}
         variant="split-right"
         ctaLabel="Speak With Advisory"
