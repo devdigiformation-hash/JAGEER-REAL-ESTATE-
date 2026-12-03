@@ -99,19 +99,19 @@ export default async function HomePage() {
         <div className="mt-3 flex flex-wrap gap-2">
           <Link
             href="/buy"
-            className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-white hover:bg-white/20"
+            className="rounded-full border border-white/30 bg-black/20 px-3.5 py-1 text-xs font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.8)] hover:bg-white/15"
           >
             Buy Property
           </Link>
           <Link
             href="/rent"
-            className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-white hover:bg-white/20"
+            className="rounded-full border border-white/30 bg-black/20 px-3.5 py-1 text-xs font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.8)] hover:bg-white/15"
           >
             Rent Property
           </Link>
           <Link
             href="/sell-with-us"
-            className="rounded-full border border-[#C69A51]/50 bg-[#C69A51]/15 px-3.5 py-1 text-xs font-semibold text-[#DFC186] hover:bg-[#C69A51]/25"
+            className="rounded-full border border-[#DFC186]/50 bg-black/20 px-3.5 py-1 text-xs font-semibold text-[#F4D99B] [text-shadow:0_1px_4px_rgba(0,0,0,0.8)] hover:bg-white/15"
           >
             Sell With Us
           </Link>
