@@ -1,0 +1,15 @@
+# Exclude companion mobile app, raw source duplicates, tests, and local caches from Vercel upload
+mobile/
+*.zip
+Jageer_Real_Estate_office_*.mp4
+Real_estate_commercial_*.mp4
+Real_estate_property_*.mp4
+WhatsApp Image *.jpeg
+tests/
+playwright-report/
+test-results/
+coverage/
+.git/
+.env
+.env.*
+!.env.example
