@@ -11,6 +11,8 @@ import {
   ArrowRight,
   Phone,
   MessageCircle,
+  Play,
+  ChevronDown,
 } from "lucide-react";
 import { CINEMATIC_SCENES } from "@/lib/media/scenes";
 import { ScrollSequenceStage } from "@/components/cinematic/ScrollSequenceStage";
@@ -65,6 +67,7 @@ export default async function HomePage() {
     queryPublicProperties({ page: 1, pageSize: 6 }),
     getSiteSettings(),
   ]);
+  const heroScene = CINEMATIC_SCENES["scene-01-office"];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -84,39 +87,87 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* CHAPTER 1 — OFFICE OVERVIEW HERO */}
+      {/* CHAPTER 1 — OFFICE OVERVIEW HERO (CLEAN FULL VIDEO, ZERO OVERLAYS) */}
       <ScrollSequenceStage
-        scene={CINEMATIC_SCENES["scene-01-office"]}
+        scene={heroScene}
         variant="hero"
-        ctaLabel="Explore Properties"
-        ctaHref="/properties"
-        secondaryLabel="List Your Property"
-        secondaryHref="/sell-with-us"
-        nextSectionId="category-bento"
         priorityFrames
+      />
+
+      {/* CHAPTER 1 ADVISORY CARD & SEARCH SELECTOR (BELOW FIRST HERO VIDEO) */}
+      <section
+        id="hero-advisory"
+        aria-label="Jageer Real Estate Advisory and Property Selector"
+        className="border-b border-[#C69A51]/20 bg-[#0B2822] pt-6 pb-12 text-[#F7F5EF] sm:py-16 lg:py-20"
       >
-        <HeroSearchBar />
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Link
-            href="/buy"
-            className="rounded-full border border-white/30 bg-black/20 px-3.5 py-1 text-xs font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.8)] hover:bg-white/15"
-          >
-            Buy Property
-          </Link>
-          <Link
-            href="/rent"
-            className="rounded-full border border-white/30 bg-black/20 px-3.5 py-1 text-xs font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.8)] hover:bg-white/15"
-          >
-            Rent Property
-          </Link>
-          <Link
-            href="/sell-with-us"
-            className="rounded-full border border-[#DFC186]/50 bg-black/20 px-3.5 py-1 text-xs font-semibold text-[#F4D99B] [text-shadow:0_1px_4px_rgba(0,0,0,0.8)] hover:bg-white/15"
-          >
-            Sell With Us
-          </Link>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-[20px] border border-[#C69A51]/25 bg-[#113222]/90 p-5 shadow-2xl sm:p-8 lg:p-10">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#C69A51]/35 bg-[#071812]/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#DFC186]">
+                <Play className="h-3 w-3 fill-current" />
+                {heroScene.chapter} · {heroScene.subtitle}
+              </span>
+              <span className="text-[11px] font-medium text-[#F7F5EF]/75">
+                Concept Portfolio Showcase
+              </span>
+            </div>
+
+            <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-[44px]">
+              {heroScene.title}
+            </h1>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#F7F5EF]/85 sm:text-base">
+              {heroScene.description}
+            </p>
+
+            <div className="mt-6">
+              <HeroSearchBar />
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Link
+                  href="/buy"
+                  className="rounded-full border border-[#F7F5EF]/20 bg-[#071812]/50 px-3.5 py-1 text-xs font-semibold text-[#F7F5EF] transition hover:bg-[#123F34]"
+                >
+                  Buy Property
+                </Link>
+                <Link
+                  href="/rent"
+                  className="rounded-full border border-[#F7F5EF]/20 bg-[#071812]/50 px-3.5 py-1 text-xs font-semibold text-[#F7F5EF] transition hover:bg-[#123F34]"
+                >
+                  Rent Property
+                </Link>
+                <Link
+                  href="/sell-with-us"
+                  className="rounded-full border border-[#C69A51]/45 bg-[#071812]/50 px-3.5 py-1 text-xs font-semibold text-[#DFC186] transition hover:bg-[#123F34]"
+                >
+                  Sell With Us
+                </Link>
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link
+                href="/properties"
+                className="focus-ring inline-flex items-center gap-2 rounded-full bg-[#C69A51] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#081C16] shadow-md transition hover:bg-[#DFC186] sm:text-sm"
+              >
+                <span>Explore Properties</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/sell-with-us"
+                className="focus-ring inline-flex items-center gap-2 rounded-full border border-[#F7F5EF]/30 bg-[#071812]/40 px-4 py-2.5 text-xs font-semibold text-[#F7F5EF] transition hover:bg-white/10 sm:text-sm"
+              >
+                <span>List Your Property</span>
+              </Link>
+              <a
+                href="#category-bento"
+                className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-[#DFC186] hover:underline"
+              >
+                <span>Scroll Tour</span>
+                <ChevronDown className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
         </div>
-      </ScrollSequenceStage>
+      </section>
 
       {/* BENTO PROPERTY CATEGORIES */}
       <section

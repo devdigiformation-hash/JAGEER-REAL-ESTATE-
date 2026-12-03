@@ -9,8 +9,8 @@ import { getSceneFrameUrl, type SceneDefinition } from "@/lib/media/scenes";
 interface ScrollSequenceStageProps {
   scene: SceneDefinition;
   variant: "hero" | "split-left" | "split-right";
-  ctaLabel: string;
-  ctaHref: string;
+  ctaLabel?: string;
+  ctaHref?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
   nextSectionId?: string;
@@ -327,6 +327,27 @@ export function ScrollSequenceStage({
   }, [reducedMotion, scene.frameCount, isActiveInView]);
 
   // Accessible reduced-motion fallback
+  if (reducedMotion && variant === "hero") {
+    return (
+      <section
+        ref={sectionRef}
+        data-cinematic-scene={scene.id}
+        data-scroll-progress="0.0000"
+        data-frame-index="1"
+        aria-label={scene.title}
+        className="bg-[#141615]"
+      >
+        <img
+          src={scene.poster}
+          alt={scene.alt}
+          fetchPriority="high"
+          decoding="async"
+          className="mx-auto aspect-video w-full object-cover lg:max-h-[calc(100svh-72px)]"
+        />
+      </section>
+    );
+  }
+
   if (reducedMotion) {
     return (
       <section
@@ -358,13 +379,15 @@ export function ScrollSequenceStage({
               {scene.description}
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                href={ctaHref}
-                className="inline-flex items-center gap-2 rounded-full bg-[#C69A51] px-5 py-2.5 text-sm font-semibold text-[#0B2822]"
-              >
-                <span>{ctaLabel}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              {ctaLabel && ctaHref && (
+                <Link
+                  href={ctaHref}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#C69A51] px-5 py-2.5 text-sm font-semibold text-[#0B2822]"
+                >
+                  <span>{ctaLabel}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              )}
               {nextSectionId && (
                 <a
                   href={`#${nextSectionId}`}
@@ -382,7 +405,7 @@ export function ScrollSequenceStage({
     );
   }
 
-  // Hero Variant (Scene 01)
+  // Hero Variant (Scene 01): Pure unobstructed cinematic banner; card & search selector follow below
   if (variant === "hero") {
     return (
       <section
@@ -391,14 +414,14 @@ export function ScrollSequenceStage({
         data-scroll-progress={displayProgress.toFixed(4)}
         data-frame-index={String(displayFrame)}
         aria-label={scene.title}
-        className="relative h-[225vh] bg-[#141615] lg:h-[260vh]"
+        className="relative h-[460px] bg-[#0B2822] sm:h-[700px] lg:h-[240vh] lg:bg-[#141615]"
       >
         <div
           ref={stickyRef}
-          className="sticky top-[72px] flex h-[calc(100svh-72px)] w-full flex-col justify-between overflow-hidden bg-[#141615]"
+          className="sticky top-[72px] w-full overflow-hidden bg-[#141615] lg:h-[calc(100svh-72px)]"
         >
-          {/* Desktop full-bleed stage; Mobile 16:9 framed stage so storefront logo & interior never crop */}
-          <div className="relative w-full shrink-0 lg:absolute lg:inset-0 lg:h-full">
+          {/* Desktop full-bleed stage; Mobile/tablet 16:9 top-pinned stage so storefront logo never crops */}
+          <div className="relative w-full lg:h-full">
             <img
               src={scene.poster}
               alt={scene.alt}
@@ -413,65 +436,6 @@ export function ScrollSequenceStage({
               aria-hidden="true"
               className="absolute inset-0 h-full w-full bg-transparent"
             />
-          </div>
-
-          {/* Overlay positioned safely at bottom-left on desktop, cleanly below 16:9 stage on mobile */}
-          <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 pb-5 pt-4 sm:px-6 lg:justify-end lg:px-8 lg:pb-8">
-            <div className="hero-glass-card max-w-3xl p-4 text-white backdrop-blur-[2px] sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F4D99B] [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]">
-                  <Play className="h-3 w-3 fill-current" />
-                  {scene.chapter} · {scene.subtitle}
-                </span>
-                <span className="text-[11px] font-medium text-white/90 [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]">
-                  Concept Portfolio Showcase
-                </span>
-              </div>
-
-              <h1 className="mt-3 font-display text-2xl font-bold leading-tight text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.9),0_1px_3px_rgba(0,0,0,0.95)] sm:text-4xl lg:text-[42px]">
-                {scene.title}
-              </h1>
-              <p className="mt-2 hidden text-sm leading-relaxed text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.98),0_1px_3px_rgba(0,0,0,1)] sm:block">
-                {scene.description}
-              </p>
-
-              <div className="mt-4">{children}</div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                <Link
-                  href={ctaHref}
-                  className="focus-ring inline-flex items-center gap-2 rounded-full bg-[#C69A51] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#081C16] shadow-md transition hover:bg-[#DFC186] sm:text-sm"
-                >
-                  <span>{ctaLabel}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                {secondaryLabel && secondaryHref && (
-                  <Link
-                    href={secondaryHref}
-                    className="focus-ring inline-flex items-center gap-2 rounded-full border border-white/35 bg-black/20 px-4 py-2.5 text-xs font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.8)] transition hover:bg-white/15 sm:text-sm"
-                  >
-                    <span>{secondaryLabel}</span>
-                  </Link>
-                )}
-                {nextSectionId && (
-                  <a
-                    href={`#${nextSectionId}`}
-                    className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-[#F4D99B] [text-shadow:0_2px_10px_rgba(0,0,0,0.96),0_1px_3px_rgba(0,0,0,1)] hover:underline"
-                  >
-                    <span>Scroll Tour</span>
-                    <ChevronDown className="h-3.5 w-3.5" />
-                  </a>
-                )}
-              </div>
-
-              {/* Clean chapter progress bar */}
-              <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/20">
-                <div
-                  className="h-full bg-[#C69A51] transition-[width] duration-75"
-                  style={{ width: `${Math.max(4, displayProgress * 100)}%` }}
-                />
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -540,13 +504,15 @@ export function ScrollSequenceStage({
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1 sm:gap-3 sm:pt-2">
-              <Link
-                href={ctaHref}
-                className="focus-ring inline-flex items-center gap-2 rounded-full bg-[#C69A51] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#081C16] transition hover:bg-[#DFC186] sm:px-5 sm:py-2.5 sm:text-sm"
-              >
-                <span>{ctaLabel}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              {ctaLabel && ctaHref && (
+                <Link
+                  href={ctaHref}
+                  className="focus-ring inline-flex items-center gap-2 rounded-full bg-[#C69A51] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#081C16] transition hover:bg-[#DFC186] sm:px-5 sm:py-2.5 sm:text-sm"
+                >
+                  <span>{ctaLabel}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              )}
               {secondaryLabel && secondaryHref && (
                 <Link
                   href={secondaryHref}
