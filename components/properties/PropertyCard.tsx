@@ -10,7 +10,7 @@ interface PropertyCardProps {
 
 export function PropertyCard({ property }: PropertyCardProps) {
   const cover =
-    property.gallery?.[0] || "/media/jageer/stills/house-exterior.jpg";
+    property.gallery?.[0] || "/media/jageer/properties/prop-1001.jpg";
 
   return (
     <article

@@ -108,17 +108,37 @@ export async function seedDatabase() {
     }
   }
 
-  // 4. Demo properties
+  // 4. Demo properties (upsert so refreshed media galleries & titles sync to DB)
   const propertyIds: string[] = [];
   for (const prop of SEED_PROPERTIES) {
+    const { agentSlug, ...rest } = prop;
     const existing = await db
       .select()
       .from(properties)
       .where(eq(properties.slug, prop.slug));
     if (existing.length > 0) {
-      propertyIds.push(existing[0].id);
+      const [updated] = await db
+        .update(properties)
+        .set({
+          title: rest.title,
+          description: rest.description,
+          locality: rest.locality,
+          pricePkr: rest.pricePkr,
+          areaValue: rest.areaValue,
+          areaUnit: rest.areaUnit,
+          coveredAreaSqft: rest.coveredAreaSqft,
+          bedrooms: rest.bedrooms,
+          bathrooms: rest.bathrooms,
+          parkingSpaces: rest.parkingSpaces,
+          amenities: rest.amenities,
+          gallery: rest.gallery,
+          isFeatured: rest.isFeatured,
+          updatedAt: new Date(),
+        })
+        .where(eq(properties.id, existing[0].id))
+        .returning();
+      propertyIds.push(updated.id);
     } else {
-      const { agentSlug, ...rest } = prop;
       const [inserted] = await db
         .insert(properties)
         .values({
